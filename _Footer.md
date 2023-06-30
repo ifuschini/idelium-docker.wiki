@@ -1,0 +1,1 @@
+Idelium Test Tool is absolutely free, and we greatly appreciate your help in making it even better.
