@@ -14,7 +14,7 @@ To access Idelium AS, you need to use the following credentials:
 
 Username: **demo@idelium.io**
 
-**Password: **demo**
+Password: **demo**
 
 ![](https://idelium.io/assets/wikiimages/idelium_login.png)
 
