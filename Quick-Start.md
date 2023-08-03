@@ -16,6 +16,9 @@ Username: **demo@idelium.io**
 
 **Password: **demo**
 
+![](https://idelium.io/assets/wikiimages/idelium_login.png)
+
+
 ## Import the demo Selenium test
 
 ### Introduction
@@ -32,9 +35,13 @@ Go to the "tests" section in the side menu and then click on the "import seleniu
 Click on "import test."
 Now you have imported the test.
 
+![](https://idelium.io/assets/wikiimages/import_selenium_file_1.png)
+
 ## Create a test cycle
 
 Navigate to the side menu and select "test cycles." Drag the "Idelium Test" into the "Selected Test" box. Fill in the required fields above and click on "create."
+
+![](https://idelium.io/assets/wikiimages/drag_and_drop_test_cycle.png)
 
 Now you are ready to launch the test.
 
@@ -57,6 +64,8 @@ To enable idelium-cli to communicate with Idelium AS, you need to download the A
 
 Once it's finished, you are ready for the next step and can return to Idelium AS.
 
+![](https://idelium.io/assets/wikiimages/terminal_idelium.png)
+
 ### Test results
 
 To see the test results, go to the side menu and click on "Test Performed." There, you will find the name of the test cycle. Click on it to view the list of launched tests. By clicking on a test, you can see the outcome:
@@ -65,4 +74,8 @@ To see the test results, go to the side menu and click on "Test Performed." Ther
 * Red - Test failed.
 * White - Test in progress.
 
+![](https://idelium.io/assets/wikiimages/idelium_result_test_step1.png)
+
 At this point, the following popup will appear: 
+
+![](https://idelium.io/assets/wikiimages/idelium_result_test_step2.png)
