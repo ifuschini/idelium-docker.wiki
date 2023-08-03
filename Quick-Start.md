@@ -78,4 +78,4 @@ To see the test results, go to the side menu and click on "Test Performed." Ther
 
 At this point, the following popup will appear: 
 
-![](https://idelium.io/assets/wikiimages/idelium_result_test_step2.png)
+![](https://idelium.io/assets/wikiimages/idelium_result_test_step2b.png)
