@@ -26,7 +26,7 @@ Password: **demo**
 This file was created using the official Selenium plugin. We recorded the actions performed on our website https://idelium.io and saved them in this file.
 You can download the file directly from the following link:
 
-https://github.com/idelium/idelium-api/blob/main/selenium/IdeliumTest.side
+https://github.com/idelium/idelium-api/blob/main/testfile/selenium/IdeliumTest.side
 
 ### Importing the file
 
