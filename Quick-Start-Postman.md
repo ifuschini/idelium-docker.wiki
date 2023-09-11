@@ -3,7 +3,8 @@ This page aims to guide you in creating your first test using Idelium.
 There will be three steps to follow:
 
 1. Login to Idelium AS
-1. Import the demo Selenium test
+1. Create a step
+1. Create a test
 1. Create a test cycle
 1. Launch the test with idelium-cli
 1. Check the test result
@@ -29,7 +30,7 @@ You can download the file directly from the following link:
 
 https://github.com/idelium/idelium-api/blob/main/testfile/postman/Postman%20Echo.postman_collection.json
 
-### Importing the file
+### Create a test
 
 Here is the translation of your text into English:
 
@@ -83,7 +84,7 @@ To see the test results, go to the side menu and click on "Test Performed." Ther
 * Red - Test failed.
 * White - Test in progress.
 
-![](https://idelium.io/assets/wikiimages/postman_result_test.png)
+![](https://idelium.io/assets/wikiimages/postman_test_result.png)
 
 At this point, the following popup will appear and click on "Postman Collection Details": 
 
