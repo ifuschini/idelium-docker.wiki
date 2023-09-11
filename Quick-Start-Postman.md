@@ -89,3 +89,8 @@ To see the test results, go to the side menu and click on "Test Performed." Ther
 At this point, the following popup will appear and click on "Postman Collection Details": 
 
 ![](https://idelium.io/assets/wikiimages/postman_result_test2.png)
+
+And then you arrived to the results of all call of this step:
+
+![](https://idelium.io/assets/wikiimages/postman_result_test3.png)
+
