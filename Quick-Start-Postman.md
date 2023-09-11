@@ -19,29 +19,37 @@ Password: **demo**
 ![](https://idelium.io/assets/wikiimages/idelium_login.png)
 
 
-## Import the demo Selenium test
+## Import the demo Postman test
 
 ### Introduction
 
-This file was created using the official Selenium plugin. We recorded the actions performed on our website https://idelium.io and saved them in this file.
+This file was created using the demo of postman client called "Postman Echo".
+
 You can download the file directly from the following link:
 
 https://github.com/idelium/idelium-api/blob/main/testfile/postman/Postman%20Echo.postman_collection.json
 
 ### Importing the file
 
-Go to the "tests" section in the side menu and then click on the "import selenium ide" tab. Import the file IdeliumTest.side.
+Here is the translation of your text into English:
 
-Click on "import test."
-Now you have imported the test.
+"Go to the 'step' section, click on 'new step,' enter the name of the step, and click on 'add step.' 
+Then, choose 'step type' as 'postman' and 'postman collection' from the dropdown menu. Drag the Postman file into the 'upload' section and click 'add.'
 
-![](https://idelium.io/assets/wikiimages/import_selenium_file_1.png)
+![Image](https://idelium.io/assets/wikiimages/postman_upload_file.png)
+
+## Create a Test
+
+Go to the 'test' section, click on 'new test,' and drag the 'step' to the right. Enter the mandatory name and description, and click 'create.'
+
+![Image](https://idelium.io/assets/wikiimages/postman_create_test.png)"
+
 
 ## Create a test cycle
 
 Navigate to the side menu and select "test cycles." Drag the "Idelium Test" into the "Selected Test" box. Fill in the required fields above and click on "create."
 
-![](https://idelium.io/assets/wikiimages/drag_and_drop_test_cycle.png)
+![](https://idelium.io/assets/wikiimages/postman_create_new_tc.png)
 
 Now you are ready to launch the test.
 
@@ -60,11 +68,12 @@ To enable idelium-cli to communicate with Idelium AS, you need to download the A
 ### Run the command
 
 `idelium --idCycle=1 --idProject=1 --environment=demo --ideliumwsBaseurl=https://localhost
-`
+``
 
 Once it's finished, you are ready for the next step and can return to Idelium AS.
 
-![](https://idelium.io/assets/wikiimages/terminal_idelium.png)
+![](https://idelium.io/assets/wikiimages/postman_terminal_idelium_cl.png)
+
 
 ### Test results
 
@@ -74,8 +83,8 @@ To see the test results, go to the side menu and click on "Test Performed." Ther
 * Red - Test failed.
 * White - Test in progress.
 
-![](https://idelium.io/assets/wikiimages/idelium_result_test_step1.png)
+![](https://idelium.io/assets/wikiimages/postman_result_test.png)
 
-At this point, the following popup will appear: 
+At this point, the following popup will appear and click on "Postman Collection Details": 
 
-![](https://idelium.io/assets/wikiimages/idelium_result_test_step2b.png)
+![](https://idelium.io/assets/wikiimages/postman_result_test2.png)
