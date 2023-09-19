@@ -1,0 +1,1 @@
+![Idelium Architecture](https://idelium.io/assets/wikiimages/architecture.jpg)
