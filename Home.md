@@ -1,4 +1,7 @@
-![Idelium](https://idelium.io/assets/images/idelium.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/idelium/idelium-docker/main/logo/idelium_white.png">
+  <img alt="Idelium" src="https://raw.githubusercontent.com/idelium/idelium-docker/main/logo/idelium.png">
+</picture>
 
 Idelium is a true game-changer in the field of test automation! It's an open-source tool that allows you to perform automated tests on multiple platforms simultaneously, and it does so in an incredibly straightforward manner that will leave you amazed.
 
