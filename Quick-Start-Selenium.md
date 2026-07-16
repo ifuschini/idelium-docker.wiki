@@ -1,81 +1,90 @@
-This page aims to guide you in creating your first test using Idelium.
+# Quick Start Selenium
 
-There will be three steps to follow:
+This guide walks through a first Selenium cycle with a local Idelium demo stack.
 
-1. Login to Idelium AS
-1. Import the demo Selenium test
-1. Create a test cycle
-1. Launch the test with idelium-cli
-1. Check the test result
+## Before you begin
 
-## Login to Idelium AS
+Start the demo stack with [Start IAS](Start-IAS), then sign in with the generated
+demo or administrator identity stored in the ignored `secrets/` files.
 
-To access Idelium AS, you need to use the following credentials:
+Install Idelium CLI on the machine that will execute the test:
 
-Username: **demo@idelium.io**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install idelium
+```
 
-Password: **demo**
-
-![](https://idelium.io/assets/wikiimages/idelium_login.png)
-
+You also need a supported browser and driver, or a reachable Selenium Grid
+configured in the Idelium environment.
 
 ## Import the demo Selenium test
 
-### Introduction
+The sample Selenium IDE file is stored in the API repository:
 
-This file was created using the official Selenium plugin. We recorded the actions performed on our website https://idelium.io and saved them in this file.
-You can download the file directly from the following link:
-
+```text
 https://github.com/idelium/idelium-api/blob/main/testfile/selenium/IdeliumTest.side
+```
 
-### Importing the file
+In Idelium Web:
 
-Go to the "tests" section in the side menu and then click on the "import selenium ide" tab. Import the file IdeliumTest.side.
+1. Open the Tests area.
+2. Select the Selenium IDE import tab.
+3. Upload `IdeliumTest.side`.
+4. Confirm the import.
 
-Click on "import test."
-Now you have imported the test.
-
-![](https://idelium.io/assets/wikiimages/import_selenium_file_1.png)
+![Import Selenium IDE file](https://idelium.io/assets/wikiimages/import_selenium_file_1.png)
 
 ## Create a test cycle
 
-Navigate to the side menu and select "test cycles." Drag the "Idelium Test" into the "Selected Test" box. Fill in the required fields above and click on "create."
+1. Open Test Cycles.
+2. Create a cycle for the imported Selenium test.
+3. Fill in the required cycle fields.
+4. Save the cycle and note its identifier.
 
-![](https://idelium.io/assets/wikiimages/drag_and_drop_test_cycle.png)
+![Create Selenium test cycle](https://idelium.io/assets/wikiimages/drag_and_drop_test_cycle.png)
 
-Now you are ready to launch the test.
+## Configure the CLI key
 
-## Launch the test with idelium-cli
+Download the API key from Idelium Web and store it in the protected key file:
 
-### Prerequisites
+```bash
+install -m 600 /dev/null ~/.idelium
+```
 
-Install idelium-cli (https://github.com/idelium/idelium-cli) on your PC.
+Copy the key into `~/.idelium` using a secure editor or secret-management tool.
+Do not print it or pass it directly in shell history.
 
-Make sure a version of Chrome is installed on your PC.
+## Run the cycle
 
-### Downloading the API key from Idelium AS
+Use the project and cycle identifiers from your local instance:
 
-To enable idelium-cli to communicate with Idelium AS, you need to download the API key. On the side menu, click on "API Key" and download the file. Rename it to ".idelium" and place it under your user's home directory.
+```bash
+idelium \
+  --idProject=<project-id> \
+  --idCycle=<cycle-id> \
+  --environment=demo \
+  --ideliumwsBaseurl=https://localhost
+```
 
-### Run the command
+If your browser or CLI does not trust the demo certificate, either trust the
+generated local certificate in your workstation trust store or provide a CA
+bundle supported by your Idelium CLI version.
 
-`idelium --idCycle=1 --idProject=1 --environment=demo --ideliumwsBaseurl=https://localhost
-`
+![Run Selenium cycle from CLI](https://idelium.io/assets/wikiimages/terminal_idelium.png)
 
-Once it's finished, you are ready for the next step and can return to Idelium AS.
+## Review results
 
-![](https://idelium.io/assets/wikiimages/terminal_idelium.png)
+In Idelium Web, open Test Performed and select the completed cycle. Test status
+colors represent the execution outcome:
 
-### Test results
+- Green: completed successfully.
+- Red: failed.
+- White: still in progress.
 
-To see the test results, go to the side menu and click on "Test Performed." There, you will find the name of the test cycle. Click on it to view the list of launched tests. By clicking on a test, you can see the outcome:
+![Selenium result list](https://idelium.io/assets/wikiimages/idelium_result_test_step1.png)
 
-* Green - Test completed successfully.
-* Red - Test failed.
-* White - Test in progress.
+Open a test result to review step-level details:
 
-![](https://idelium.io/assets/wikiimages/idelium_result_test_step1.png)
-
-At this point, the following popup will appear: 
-
-![](https://idelium.io/assets/wikiimages/idelium_result_test_step2b.png)
+![Selenium step result](https://idelium.io/assets/wikiimages/idelium_result_test_step2b.png)

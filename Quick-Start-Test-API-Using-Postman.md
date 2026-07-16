@@ -1,96 +1,93 @@
-This page aims to guide you in creating your first test using Idelium.
+# Quick Start Test API Using Postman
 
-There will be three steps to follow:
+This guide walks through a first API test cycle using a Postman collection.
 
-1. Login to Idelium AS
-1. Create a step
-1. Create a test
-1. Create a test cycle
-1. Launch the test with idelium-cli
-1. Check the test result
+## Before you begin
 
-## Login to Idelium AS
+Start the demo stack with [Start IAS](Start-IAS), then sign in with the generated
+demo or administrator identity stored in the ignored `secrets/` files.
 
-To access Idelium AS, you need to use the following credentials:
+Install Idelium CLI on the machine that will execute the test:
 
-Username: **demo@idelium.io**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install idelium
+```
 
-Password: **demo**
+## Import the demo Postman collection
 
-![](https://idelium.io/assets/wikiimages/idelium_login.png)
+The sample collection is stored in the API repository:
 
-
-## Import the demo Postman test
-
-### Introduction
-
-This file was created using the demo of postman client called "Postman Echo".
-
-You can download the file directly from the following link:
-
+```text
 https://github.com/idelium/idelium-api/blob/main/testfile/postman/Postman%20Echo.postman_collection.json
+```
 
-### Create a test
+In Idelium Web:
 
-Here is the translation of your text into English:
+1. Open Steps.
+2. Create a new step.
+3. Select the Postman step type.
+4. Upload the Postman collection.
+5. Save the step.
 
-"Go to the 'step' section, click on 'new step,' enter the name of the step, and click on 'add step.' 
-Then, choose 'step type' as 'postman' and 'postman collection' from the dropdown menu. Drag the Postman file into the 'upload' section and click 'add.'
+![Upload Postman collection](https://idelium.io/assets/wikiimages/postman_upload_file.png)
 
-![Image](https://idelium.io/assets/wikiimages/postman_upload_file.png)
+## Create a test
 
-## Create a Test
+1. Open Tests.
+2. Create a new test.
+3. Add the Postman step to the test.
+4. Fill in the required name and description.
+5. Save the test.
 
-Go to the 'test' section, click on 'new test,' and drag the 'step' to the right. Enter the mandatory name and description, and click 'create.'
-
-![Image](https://idelium.io/assets/wikiimages/postman_create_test.png)"
-
+![Create Postman test](https://idelium.io/assets/wikiimages/postman_create_test.png)
 
 ## Create a test cycle
 
-Navigate to the side menu and select "test cycles." Drag the "Idelium Test" into the "Selected Test" box. Fill in the required fields above and click on "create."
+1. Open Test Cycles.
+2. Create a cycle for the Postman test.
+3. Fill in the required cycle fields.
+4. Save the cycle and note its identifier.
 
-![](https://idelium.io/assets/wikiimages/postman_create_new_tc.png)
+![Create Postman cycle](https://idelium.io/assets/wikiimages/postman_create_new_tc.png)
 
-Now you are ready to launch the test.
+## Configure the CLI key
 
-## Launch the test with idelium-cli
+Download the API key from Idelium Web and store it in the protected key file:
 
-### Prerequisites
+```bash
+install -m 600 /dev/null ~/.idelium
+```
 
-Install idelium-cli (https://github.com/idelium/idelium-cli) on your PC.
+Copy the key into `~/.idelium` using a secure editor or secret-management tool.
+Do not print it or pass it directly in shell history.
 
-Make sure a version of Chrome is installed on your PC.
+## Run the cycle
 
-### Downloading the API key from Idelium AS
+Use the project and cycle identifiers from your local instance:
 
-To enable idelium-cli to communicate with Idelium AS, you need to download the API key. On the side menu, click on "API Key" and download the file. Rename it to ".idelium" and place it under your user's home directory.
+```bash
+idelium \
+  --idProject=<project-id> \
+  --idCycle=<cycle-id> \
+  --environment=demo \
+  --ideliumwsBaseurl=https://localhost
+```
 
-### Run the command
+![Run Postman cycle from CLI](https://idelium.io/assets/wikiimages/postman_terminal_idelium_cl.png)
 
-`idelium --idCycle=1 --idProject=1 --environment=demo --ideliumwsBaseurl=https://localhost
-``
+## Review results
 
-Once it's finished, you are ready for the next step and can return to Idelium AS.
+In Idelium Web, open Test Performed and select the completed cycle.
 
-![](https://idelium.io/assets/wikiimages/postman_terminal_idelium_cl.png)
+![Postman result summary](https://idelium.io/assets/wikiimages/postman_test_result.png)
 
+Open the test result and select Postman Collection Details:
 
-### Test results
+![Postman collection details](https://idelium.io/assets/wikiimages/postman_result_test2.png)
 
-To see the test results, go to the side menu and click on "Test Performed." There, you will find the name of the test cycle. Click on it to view the list of launched tests. By clicking on a test, you can see the outcome:
+Review each request result inside the collection:
 
-* Green - Test completed successfully.
-* Red - Test failed.
-* White - Test in progress.
-
-![](https://idelium.io/assets/wikiimages/postman_test_result.png)
-
-At this point, the following popup will appear and click on "Postman Collection Details": 
-
-![](https://idelium.io/assets/wikiimages/postman_result_test2.png)
-
-And then you arrived to the results of all call of this step:
-
-![](https://idelium.io/assets/wikiimages/postman_result_test3.png)
-
+![Postman request results](https://idelium.io/assets/wikiimages/postman_result_test3.png)

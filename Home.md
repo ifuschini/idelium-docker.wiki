@@ -3,19 +3,53 @@
   <img alt="Idelium" src="https://raw.githubusercontent.com/idelium/idelium-docker/main/logo/idelium.png">
 </picture>
 
-Idelium is a true game-changer in the field of test automation! It's an open-source tool that allows you to perform automated tests on multiple platforms simultaneously, and it does so in an incredibly straightforward manner that will leave you amazed.
+# Idelium Docker wiki
 
-Thanks to its grid architecture, Idelium can orchestrate tests on different platforms concurrently, saving you precious time and drastically simplifying the testing process. Whether you're testing a web application, a mobile app, or even the API of a service, Idelium can handle it all.
+Welcome to the Idelium Docker wiki. This documentation explains how to run the
+Idelium test automation platform from the Docker stack, how the services fit
+together, and how to execute a first Selenium or Postman-based cycle.
 
-Idelium leverages the powerful Selenium libraries for browser test automation, ensuring maximum reliability and precision. But it doesn't stop there! For mobile apps, Idelium uses Appium, one of the best options available for mobile application testing. And if you need to test API services, don't worry: you can do it conveniently with Postman, using its client.
+Idelium is composed of:
 
-In short, Idelium is the key to streamlining and enhancing your automated tests. Not only will you save valuable time, but you'll also have the peace of mind knowing that your tests are reliable and accurate. So, if you're looking for an effective way to automate your tests across multiple platforms, Idelium is the solution for you. You can't afford to miss out on it!
+- [Idelium Web](https://github.com/idelium/idelium-web), the browser-based
+  administration interface.
+- [Idelium API](https://github.com/idelium/idelium-api), the Laravel backend for
+  authentication, configuration, projects, tests, cycles, and results.
+- [Idelium CLI](https://github.com/idelium/idelium-cli), the execution agent used
+  to run Selenium, Appium, Postman, and plugin-based steps.
+- [Idelium Docker](https://github.com/idelium/idelium-docker), the reproducible
+  local and release deployment topology.
 
-Welcome to the Idelium wiki. This manual aims to guide you in using Idelium to its fullest, utilizing its various modules:
+## Start here
 
-1. Idelium Admin Server
-1. Idelium-cli, which is the tool for launching tests configured with Idelium Admin Server
+1. Read [Pre-requisite](Pre-requisite) to prepare Docker, Git, OpenSSL, and the
+   required sibling repositories.
+2. Read [Architecture](Architecture) to understand the enterprise topology and
+   data flow.
+3. Follow [Start IAS](Start-IAS) to start the Idelium Administration Server.
+4. Run a first browser scenario with [Quick Start Selenium](Quick-Start-Selenium).
+5. Run a first API scenario with
+   [Quick Start Test API Using Postman](Quick-Start-Test-API-Using-Postman).
 
-For information on what Idelium does, we recommend visiting the website idelium.io.
+## Security model for this wiki
 
-So, have fun!
+The Docker stack no longer documents fixed demo passwords. Demo and administrator
+identities are generated locally under the ignored `secrets/` directory when
+`./start-idelium.sh --demo` is used. Do not paste generated passwords, API keys,
+session identifiers, private keys, or complete authorization headers into wiki
+pages, issues, screenshots, or support messages.
+
+## Repository layout expected by the stack
+
+For local builds, keep the three application repositories as siblings:
+
+```text
+workspace/
+├── idelium-api/
+├── idelium-docker/
+└── idelium-web/
+```
+
+The Docker stack reads the adjacent API and Web checkouts, labels built images
+with source revisions, runs migrations through a one-shot initialization
+container, and exposes only the HTTPS frontend to the host.

@@ -1,1 +1,2 @@
-Idelium Test Tool is absolutely free, and we greatly appreciate your help in making it even better.
+Idelium is open source. Contributions, issue reports, and documentation
+improvements are welcome through the Idelium GitHub repositories.
