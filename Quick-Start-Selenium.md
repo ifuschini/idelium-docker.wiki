@@ -34,7 +34,7 @@ In Idelium Web:
 3. Upload `IdeliumTest.side`.
 4. Confirm the import.
 
-![Import Selenium IDE file](https://idelium.io/assets/wikiimages/import_selenium_file_1.png)
+![Import Selenium IDE file](https://raw.githubusercontent.com/idelium/idelium-docker/main/wikiimages/import_selenium_file_1.png)
 
 ## Create a test cycle
 
@@ -43,7 +43,7 @@ In Idelium Web:
 3. Fill in the required cycle fields.
 4. Save the cycle and note its identifier.
 
-![Create Selenium test cycle](https://idelium.io/assets/wikiimages/drag_and_drop_test_cycle.png)
+![Create Selenium test cycle](https://raw.githubusercontent.com/idelium/idelium-docker/main/wikiimages/drag_and_drop_test_cycle.png)
 
 ## Configure the CLI key
 
@@ -72,7 +72,7 @@ If your browser or CLI does not trust the demo certificate, either trust the
 generated local certificate in your workstation trust store or provide a CA
 bundle supported by your Idelium CLI version.
 
-![Run Selenium cycle from CLI](https://idelium.io/assets/wikiimages/terminal_idelium.png)
+![Run Selenium cycle from CLI](https://raw.githubusercontent.com/idelium/idelium-docker/main/wikiimages/terminal_idelium.png)
 
 ## Review results
 
@@ -83,8 +83,8 @@ colors represent the execution outcome:
 - Red: failed.
 - White: still in progress.
 
-![Selenium result list](https://idelium.io/assets/wikiimages/idelium_result_test_step1.png)
+![Selenium result list](https://raw.githubusercontent.com/idelium/idelium-docker/main/wikiimages/idelium_result_test_step1.png)
 
 Open a test result to review step-level details:
 
-![Selenium step result](https://idelium.io/assets/wikiimages/idelium_result_test_step2b.png)
+![Selenium step result](https://raw.githubusercontent.com/idelium/idelium-docker/main/wikiimages/idelium_result_test_step2b.png)

@@ -32,7 +32,7 @@ In Idelium Web:
 4. Upload the Postman collection.
 5. Save the step.
 
-![Upload Postman collection](https://idelium.io/assets/wikiimages/postman_upload_file.png)
+![Upload Postman collection](https://raw.githubusercontent.com/idelium/idelium-docker/main/wikiimages/postman_upload_file.png)
 
 ## Create a test
 
@@ -42,7 +42,7 @@ In Idelium Web:
 4. Fill in the required name and description.
 5. Save the test.
 
-![Create Postman test](https://idelium.io/assets/wikiimages/postman_create_test.png)
+![Create Postman test](https://raw.githubusercontent.com/idelium/idelium-docker/main/wikiimages/postman_create_test.png)
 
 ## Create a test cycle
 
@@ -51,7 +51,7 @@ In Idelium Web:
 3. Fill in the required cycle fields.
 4. Save the cycle and note its identifier.
 
-![Create Postman cycle](https://idelium.io/assets/wikiimages/postman_create_new_tc.png)
+![Create Postman cycle](https://raw.githubusercontent.com/idelium/idelium-docker/main/wikiimages/postman_create_new_tc.png)
 
 ## Configure the CLI key
 
@@ -76,18 +76,18 @@ idelium \
   --ideliumwsBaseurl=https://localhost
 ```
 
-![Run Postman cycle from CLI](https://idelium.io/assets/wikiimages/postman_terminal_idelium_cl.png)
+![Run Postman cycle from CLI](https://raw.githubusercontent.com/idelium/idelium-docker/main/wikiimages/postman_terminal_idelium_cl.png)
 
 ## Review results
 
 In Idelium Web, open Test Performed and select the completed cycle.
 
-![Postman result summary](https://idelium.io/assets/wikiimages/postman_test_result.png)
+![Postman result summary](https://raw.githubusercontent.com/idelium/idelium-docker/main/wikiimages/postman_test_result.png)
 
 Open the test result and select Postman Collection Details:
 
-![Postman collection details](https://idelium.io/assets/wikiimages/postman_result_test2.png)
+![Postman collection details](https://raw.githubusercontent.com/idelium/idelium-docker/main/wikiimages/postman_result_test2.png)
 
 Review each request result inside the collection:
 
-![Postman request results](https://idelium.io/assets/wikiimages/postman_result_test3.png)
+![Postman request results](https://raw.githubusercontent.com/idelium/idelium-docker/main/wikiimages/postman_result_test3.png)
