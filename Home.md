@@ -31,13 +31,31 @@ Idelium is composed of:
 5. Run a first API scenario with
    [Quick Start Test API Using Postman](Quick-Start-Test-API-Using-Postman).
 
+## Demo login
+
+For a local evaluation, start the stack with:
+
+```bash
+cd idelium-docker
+./quickstart-demo.sh
+```
+
+Then open [https://localhost](https://localhost) and sign in with:
+
+```text
+Email: admin@idelium.io
+Password: admin
+```
+
+These credentials are only for local demo mode. Do not use them in production or
+in shared environments.
+
 ## Security model for this wiki
 
-The Docker stack no longer documents fixed demo passwords. Demo and administrator
-identities are generated locally under the ignored `secrets/` directory when
-`./start-idelium.sh --demo` is used. Do not paste generated passwords, API keys,
-session identifiers, private keys, or complete authorization headers into wiki
-pages, issues, screenshots, or support messages.
+The quickstart stores demo credentials under the ignored `secrets/` directory.
+Do not paste generated passwords, API keys, session identifiers, private keys,
+or complete authorization headers into wiki pages, issues, screenshots, or
+support messages.
 
 ## Repository layout expected by the stack
 

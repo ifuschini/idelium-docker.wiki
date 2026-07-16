@@ -4,25 +4,27 @@ IAS stands for Idelium Administration Server. In the Docker stack it is provided
 by Idelium Web, Idelium API, MariaDB, and an initialization container that runs
 database setup before the API becomes available.
 
-## Demo mode
+## Recommended demo quickstart
 
-Use demo mode for a local evaluation:
+Use the quickstart wrapper for a local evaluation. It prepares the environment,
+configures the demo administrator, starts the Docker stack in demo mode, and
+prints the local URL:
 
 ```bash
 cd idelium-docker
-cp .env.example .env
-./start-idelium.sh --demo
+./quickstart-demo.sh
 ```
 
-Demo mode performs the following actions:
+The wrapper performs the following actions:
 
-1. Creates missing random development secrets under the ignored `secrets/`
-   directory.
-2. Builds MariaDB, API, and frontend images from the local checkouts.
-3. Starts MariaDB and waits for its health check.
-4. Runs migrations and demo seed data through `ideliuminit`.
-5. Starts the API and frontend only after dependencies are ready.
-6. Runs an HTTPS smoke test through the frontend reverse proxy.
+1. Verifies that the required sibling repositories are available.
+2. Creates `.env` from `.env.example` when the file is missing.
+3. Writes the local demo administrator credentials to ignored secret files.
+4. Builds MariaDB, API, and frontend images from the local checkouts.
+5. Starts MariaDB and waits for its health check.
+6. Runs migrations and demo seed data through `ideliuminit`.
+7. Starts the API and frontend only after dependencies are ready.
+8. Runs an HTTPS smoke test through the frontend reverse proxy.
 
 Open the interface at:
 
@@ -32,16 +34,49 @@ https://localhost
 
 If `HTTPS_PORT` is set in `.env`, open that port instead.
 
+Demo mode generates a local self-signed TLS certificate. Your browser may show a
+certificate warning the first time you open the page. Accept it only for this
+local development URL.
+
+## Sign in to the demo portal
+
+After `./quickstart-demo.sh` completes, sign in with the local demo
+administrator:
+
+```text
+Email: admin@idelium.io
+Password: admin
+```
+
+These credentials are intended only for local demo mode. Do not reuse them in
+production or in shared environments.
+
+The quickstart writes the same values to:
+
+```text
+secrets/admin_email
+secrets/admin_password
+```
+
+If you had already started the demo before this default administrator was
+configured, reset the local database volume and run the quickstart again:
+
+```bash
+docker compose -f docker-compose.yml -f compose.demo.yml down --volumes
+./quickstart-demo.sh
+```
+
+Removing volumes is destructive for the local demo database. Use it only when
+you intentionally want a clean local environment.
+
 ## Demo identities
 
-Demo credentials are generated locally and are not printed to the terminal. Read
-them from the ignored secret files only when you need to sign in:
+The stack also creates an additional generated demo identity for test execution
+and sample flows. Read it from the ignored secret files only when you need it:
 
 ```text
 secrets/demo_email
 secrets/demo_password
-secrets/admin_email
-secrets/admin_password
 ```
 
 Keep those values private. Do not add them to screenshots, issue comments, logs,
