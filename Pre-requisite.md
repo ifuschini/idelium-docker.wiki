@@ -9,6 +9,8 @@ Prepare the workstation before starting Idelium with Docker.
 - Bash.
 - OpenSSL, used by demo mode to create development secrets.
 - A browser that can open the local HTTPS endpoint.
+- Node.js and npm, optional and only required when running Postman collections
+  through the Newman runtime from the CLI host.
 - Enough disk and memory to build and run MariaDB, Idelium API, and Idelium Web.
 
 The Docker stack is validated against modern Docker Compose v2. The repository

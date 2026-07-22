@@ -44,7 +44,7 @@ After `./quickstart-demo.sh` completes, sign in with the local demo
 administrator:
 
 ```text
-Email: admin@idelium.io
+Email: admin@idelium.org
 Password: admin
 ```
 

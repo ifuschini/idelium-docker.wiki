@@ -18,7 +18,7 @@ inside the Docker network.
 | Application | `ideliumapi` | Authenticates users and API keys, manages projects, tests, cycles, and results |
 | Initialization | `ideliuminit` | Runs migrations and explicitly enabled seeders before API startup |
 | Data | `ideliumdb` | Stores tenant-owned application data in MariaDB |
-| Execution providers | Selenium Grid, Appium, Postman targets, plugins | Execute browser, mobile, API, or custom test steps |
+| Execution providers | Selenium Grid, Appium, Newman/Postman targets, plugins | Execute browser, mobile, API, or custom test steps |
 
 ## Request flow
 
@@ -29,7 +29,8 @@ inside the Docker network.
    before reading or writing data.
 4. Idelium CLI retrieves project, cycle, environment, and step definitions from
    the API using a customer API key.
-5. The CLI executes the selected Selenium, Appium, Postman, or plugin steps.
+5. The CLI executes the selected Selenium, Appium, Postman/Newman, or plugin
+   steps.
 6. Execution results are reported back to Idelium API and stored in MariaDB.
 
 ## Deployment boundaries
@@ -41,6 +42,9 @@ inside the Docker network.
   secrets and a trusted TLS certificate.
 - Health checks gate startup order so the frontend is not reported ready before
   the database, initialization, and API are healthy.
+- Selenium Grid, Appium, and Newman are optional execution integrations. They
+  are configured outside the base API/Web/DB stack unless an explicit Compose
+  profile or external execution host is selected.
 
 ## Enterprise considerations
 

@@ -7,7 +7,7 @@
 
 Welcome to the Idelium Docker wiki. This documentation explains how to run the
 Idelium test automation platform from the Docker stack, how the services fit
-together, and how to execute a first Selenium or Postman-based cycle.
+together, and how to execute a first Selenium or Postman/Newman-based cycle.
 
 Idelium is composed of:
 
@@ -43,7 +43,7 @@ cd idelium-docker
 Then open [https://localhost](https://localhost) and sign in with:
 
 ```text
-Email: admin@idelium.io
+Email: admin@idelium.org
 Password: admin
 ```
 

@@ -16,6 +16,24 @@ python -m pip install --upgrade pip
 python -m pip install idelium
 ```
 
+Idelium CLI supports two Postman execution modes:
+
+- `postman_safe`, the default Python runner for deterministic request execution
+  without arbitrary Postman scripts.
+- `postman_newman`, an optional Newman-backed runner for full Postman runtime
+  compatibility, including `pm.test`, pre-request scripts, test scripts,
+  environment files, and iteration data.
+
+Install Newman only when your collection requires the full Postman runtime:
+
+```bash
+npm install --global newman
+```
+
+The Docker stack does not add Newman to the base API/Web/DB services. Run
+Newman from the CLI host or from an explicit runner profile so execution
+infrastructure remains separate from the administration stack.
+
 ## Import the demo Postman collection
 
 The sample collection is stored in the API repository:
@@ -76,6 +94,23 @@ idelium \
   --ideliumwsBaseurl=https://localhost
 ```
 
+For uploaded steps that declare `runtime: "postman_newman"`, the CLI writes
+temporary collection, environment, and iteration-data files, executes Newman,
+and maps the JSON report back to Idelium performed-step results. Bound Newman
+execution time with:
+
+```bash
+idelium \
+  --idProject=<project-id> \
+  --idCycle=<cycle-id> \
+  --environment=demo \
+  --ideliumwsBaseurl=https://localhost \
+  --postmanNewmanTimeout=300
+```
+
+If Newman is missing from `PATH`, the step fails safely with a clear result
+instead of crashing the CLI process.
+
 ![Run Postman cycle from CLI](https://raw.githubusercontent.com/idelium/idelium-docker/main/wikiimages/postman_terminal_idelium_cl.png)
 
 ## Review results
@@ -91,3 +126,14 @@ Open the test result and select Postman Collection Details:
 Review each request result inside the collection:
 
 ![Postman request results](https://raw.githubusercontent.com/idelium/idelium-docker/main/wikiimages/postman_result_test3.png)
+
+## Result and secret handling
+
+Both Postman modes return Idelium performed-step results. The Newman runtime
+maps request name, method, URL, status, timing, assertion failures, script
+failures, malformed reports, and Newman exit codes to pass/fail status.
+
+Before results are stored, the CLI redacts common sensitive values in URL query
+parameters and JSON response fields, including tokens, cookies, passwords,
+secrets, sessions, and authorization values. Do not include real API tokens,
+session cookies, or passwords in screenshots or shared collection examples.
