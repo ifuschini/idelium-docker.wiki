@@ -9,6 +9,22 @@ Welcome to the Idelium Docker wiki. This documentation explains how to run the
 Idelium test automation platform from the Docker stack, how the services fit
 together, and how to execute a first Selenium or Postman/Newman-based cycle.
 
+## What Idelium does
+
+Idelium is an enterprise test automation platform for designing, organizing, and
+executing end-to-end quality checks across web, mobile, and API channels. From a
+product perspective, it provides a central workspace where teams can define
+projects, environments, reusable steps, test cases, and execution cycles, then
+run them through Selenium, Appium, Postman/Newman, or custom plugins. Execution
+agents report structured results back to Idelium so users can inspect outcomes,
+diagnostics, screenshots, API responses, and historical runs from the web
+console.
+
+The platform is designed to make test automation repeatable across local
+developer machines, CI pipelines, and managed execution hosts while keeping
+configuration, credentials, tenant data, and execution results under a governed
+administration layer.
+
 Idelium is composed of:
 
 - [Idelium Web](https://github.com/idelium/idelium-web), the browser-based
