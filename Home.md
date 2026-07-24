@@ -42,9 +42,10 @@ Idelium is composed of:
    required sibling repositories.
 2. Read [Architecture](Architecture) to understand the enterprise topology and
    data flow.
-3. Follow [Start IAS](Start-IAS) to start the Idelium Administration Server.
-4. Run a first browser scenario with [Quick Start Selenium](Quick-Start-Selenium).
-5. Run a first API scenario with
+3. Read the [Roadmap](Roadmap) to understand the product evolution path.
+4. Follow [Start IAS](Start-IAS) to start the Idelium Administration Server.
+5. Run a first browser scenario with [Quick Start Selenium](Quick-Start-Selenium).
+6. Run a first API scenario with
    [Quick Start Test API Using Postman](Quick-Start-Test-API-Using-Postman).
 
 ## Demo login
