@@ -19,6 +19,17 @@ Transform Idelium into a modern test automation framework with:
 4. Every DSL feature must have a clear AST representation.
 5. Every step must be validatable, debuggable, and serializable.
 
+## Tracking epics
+
+- [Epic 1 — Establish the DSL and execution foundations](https://github.com/idelium/idelium-docker/issues/20)
+- [Epic 2 — Build the reliable W3C WebDriver execution engine](https://github.com/idelium/idelium-docker/issues/21)
+- [Epic 3 — Deliver a stable and expressive DSL v1](https://github.com/idelium/idelium-docker/issues/22)
+- [Epic 4 — Add enterprise observability and debugging](https://github.com/idelium/idelium-docker/issues/23)
+- [Epic 5 — Enable stable parallel and multi-environment execution](https://github.com/idelium/idelium-docker/issues/24)
+- [Epic 6 — Integrate Idelium with modern delivery ecosystems](https://github.com/idelium/idelium-docker/issues/25)
+- [Epic 7 — Add optional WebDriver BiDi capabilities](https://github.com/idelium/idelium-docker/issues/26)
+- [Epic 8 — Establish packaging, release, and governance](https://github.com/idelium/idelium-docker/issues/27)
+
 ## Phase 1 — Project foundations
 
 ### Objectives
