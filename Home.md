@@ -43,9 +43,12 @@ Idelium is composed of:
 2. Read [Architecture](Architecture) to understand the enterprise topology and
    data flow.
 3. Read the [Roadmap](Roadmap) to understand the product evolution path.
-4. Follow [Start IAS](Start-IAS) to start the Idelium Administration Server.
-5. Run a first browser scenario with [Quick Start Selenium](Quick-Start-Selenium).
-6. Run a first API scenario with
+4. Read the [Enterprise Roadmap](Enterprise-Roadmap) for release phases,
+   enterprise-readiness gates, epics, and implementation tickets derived from
+   the console walkthrough.
+5. Follow [Start IAS](Start-IAS) to start the Idelium Administration Server.
+6. Run a first browser scenario with [Quick Start Selenium](Quick-Start-Selenium).
+7. Run a first API scenario with
    [Quick Start Test API Using Postman](Quick-Start-Test-API-Using-Postman).
 
 ## Demo login
