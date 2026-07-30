@@ -36,10 +36,11 @@ infrastructure remains separate from the administration stack.
 
 ## Import the demo Postman collection
 
-The sample collection is stored in the API repository:
+The sample collection is stored in the Docker repository together with the
+other quick-start examples:
 
 ```text
-https://github.com/idelium/idelium-api/blob/main/testfile/postman/Postman%20Echo.postman_collection.json
+https://github.com/idelium/idelium-docker/blob/main/docs/examples/Postman%20Echo.postman_collection.json
 ```
 
 In Idelium Web:
@@ -47,7 +48,9 @@ In Idelium Web:
 1. Open Steps.
 2. Create a new step.
 3. Select the Postman step type.
-4. Upload the Postman collection.
+4. Upload `docs/examples/Postman Echo.postman_collection.json`, or download it
+   directly from GitHub using the raw URL:
+   `https://raw.githubusercontent.com/idelium/idelium-docker/main/docs/examples/Postman%20Echo.postman_collection.json`.
 5. Save the step.
 
 ![Upload Postman collection](https://raw.githubusercontent.com/idelium/idelium-docker/main/wikiimages/postman_upload_file.png)
