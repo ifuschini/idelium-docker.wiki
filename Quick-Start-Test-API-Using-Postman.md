@@ -43,6 +43,18 @@ other quick-start examples:
 https://github.com/idelium/idelium-docker/blob/main/docs/examples/Postman%20Echo.postman_collection.json
 ```
 
+Use the raw URL when downloading the file for upload into Idelium Web:
+
+```text
+https://raw.githubusercontent.com/idelium/idelium-docker/main/docs/examples/Postman%20Echo.postman_collection.json
+```
+
+If you already have the repository checked out locally, the file is available at:
+
+```text
+idelium-docker/docs/examples/Postman Echo.postman_collection.json
+```
+
 In Idelium Web:
 
 1. Open Steps.

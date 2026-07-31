@@ -7,7 +7,8 @@
 
 Welcome to the Idelium Docker wiki. This documentation explains how to run the
 Idelium test automation platform from the Docker stack, how the services fit
-together, and how to execute a first Selenium or Postman/Newman-based cycle.
+together, and how to execute native Idelium JSON, Selenium, or
+Postman/Newman-based cycles.
 
 ## What Idelium does
 
@@ -47,8 +48,10 @@ Idelium is composed of:
    enterprise-readiness gates, epics, and implementation tickets derived from
    the console walkthrough.
 5. Follow [Start IAS](Start-IAS) to start the Idelium Administration Server.
-6. Run a first browser scenario with [Quick Start Selenium](Quick-Start-Selenium).
-7. Run a first API scenario with
+6. Import the native demo-page JSON with
+   [Quick Start Idelium JSON Import](Quick-Start-Idelium-JSON-Import).
+7. Run a first browser scenario with [Quick Start Selenium](Quick-Start-Selenium).
+8. Run a first API scenario with
    [Quick Start Test API Using Postman](Quick-Start-Test-API-Using-Postman).
 
 ## Demo login
