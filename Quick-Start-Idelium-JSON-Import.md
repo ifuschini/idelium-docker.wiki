@@ -1,12 +1,22 @@
 # Quick Start Idelium JSON Import
 
-This guide explains how to import the native Idelium JSON example that tests the
-public demo page at [https://idelium.org/demo/](https://idelium.org/demo/).
+This guide explains how to import either of the two native Idelium JSON examples
+that test [https://idelium.org/demo/](https://idelium.org/demo/).
 
-The JSON import is the recommended way to load reviewed, source-controlled
-Idelium tests into a project. It creates the test and its reusable steps from a
-single file, so the imported scenario can be added to a test cycle and executed
-from the CLI.
+Both files use the `idelium.test-import.v1` envelope and create a test plus its
+reusable steps. They differ in how each reusable step is authored and executed.
+
+## Choose an import type
+
+| Example | Step representation | Recommended when |
+| --- | --- | --- |
+| `idelium-demo-test-import.json` | Native Idelium action objects | You want wizard editing, Selenium/Appium actions, mixed runtimes, or the broadest current feature coverage. |
+| `idelium-demo-dsl-test-import.json` | Versioned Idelium DSL source inside granular reusable steps | You want concise, reviewable browser flows with syntax validation, linting, a stable AST, and an explicit language compatibility contract. |
+
+The files are alternatives for demonstrating browser coverage; importing both is
+useful when you want to compare native actions with DSL authoring. DSL v1 is
+browser-focused and does not replace native Idelium JSON for Appium-specific
+actions, mixed runtime steps, or Postman collection execution.
 
 ## Before you begin
 
@@ -17,7 +27,7 @@ cd idelium-docker
 ./quickstart-demo.sh
 ```
 
-Then open [https://localhost](https://localhost) and sign in with the local demo
+Open [https://localhost](https://localhost) and sign in with the local demo
 administrator:
 
 ```text
@@ -34,84 +44,97 @@ python -m pip install --upgrade pip
 python -m pip install idelium
 ```
 
-## Download the import file
+## Download the examples
 
-Use the ready-made example stored in the Docker repository:
+Native Idelium actions:
 
 ```text
 https://raw.githubusercontent.com/idelium/idelium-docker/main/docs/examples/idelium-demo-test-import.json
 ```
 
-If you already have the repository checked out locally, the file is available at:
+Idelium DSL v1:
 
 ```text
-idelium-docker/docs/examples/idelium-demo-test-import.json
+https://raw.githubusercontent.com/idelium/idelium-docker/main/docs/examples/idelium-demo-dsl-test-import.json
 ```
 
-## What the JSON imports
-
-The example creates an Idelium test named:
+In a local checkout they are available under:
 
 ```text
-Idelium demo full component coverage
+idelium-docker/docs/examples/
+├── idelium-demo-test-import.json
+└── idelium-demo-dsl-test-import.json
 ```
 
-It opens:
+## What the examples cover
 
-```text
-https://idelium.org/demo/
-```
+Both examples open `https://idelium.org/demo/` and create granular reusable
+steps for the major browser component families, including page readiness, hero
+content, form controls, dynamic content, tables, keyboard interactions, HTML5
+inputs, validation, pagination, storage, guided flows, responsive markers, and
+the flaky-sequence simulator.
 
-and validates the main component families exposed by the demo page, including:
+The native-action example additionally demonstrates surfaces that are not yet
+dedicated DSL v1 commands. Its final reusable step also contains the full Postman
+Echo collection action, so Newman is required when that action is executed.
 
-- page loading and hero content;
-- logo and console summary visibility;
-- form inputs, range controls, textarea, and validation messages;
-- table sorting and status rows;
-- iframe handling;
-- modal/dialog interactions;
-- dynamic UI state and reset flows.
+The DSL example stores one versioned DSL source document in each reusable step.
+This preserves the same step-by-step result granularity as the native-action
+example while keeping every DSL unit small enough to review and edit.
 
-The imported steps use stable `data-testid` selectors where available, making the
-example suitable for repeatable local checks and CI-oriented demonstrations.
-
-## Import the test in Idelium Web
+## Import a file in Idelium Web
 
 1. Open **Projects** and select the target project.
 2. Open **Tests**.
-3. Select the **Import Idelium JSON** tab.
-4. Upload `idelium-demo-test-import.json`.
-5. Review the generated action list.
-6. Click **Import Test**.
-7. Confirm that the imported test appears in the **Tests** list.
+3. Select **Import Idelium JSON**.
+4. Upload one of the two example files.
+5. Review the test metadata and generated reusable-step list.
+6. Select **Import Test**.
+7. Confirm that the test appears in **Tests** and its reusable steps appear in
+   **Steps**.
 
-After import, each reusable step can be inspected from **Steps** and each test
-composition can be reviewed from **Tests**.
+![Current Idelium JSON import screen](https://raw.githubusercontent.com/idelium/idelium-docker/main/wikiimages/quick-start-json-import.jpg)
+
+## Review or edit imported DSL
+
+For the DSL example, open **Steps**, edit a DSL step, and select the **DSL**
+authoring mode. The editor validates source as you type and displays line,
+column, diagnostic code, severity, and remediation guidance.
+
+![Idelium DSL editor with live validation](https://raw.githubusercontent.com/idelium/idelium-docker/main/wikiimages/quick-start-dsl-editor.jpg)
+
+The normative DSL contracts are:
+
+- [DSL v1 specification](https://github.com/idelium/idelium-cli/blob/main/docs/dsl/v1/SPECIFICATION.md)
+- [EBNF grammar](https://github.com/idelium/idelium-cli/blob/main/docs/dsl/v1/grammar.ebnf)
+- [AST contract](https://github.com/idelium/idelium-cli/blob/main/docs/dsl/v1/AST.md)
+  and [AST JSON Schema](https://github.com/idelium/idelium-cli/blob/main/docs/dsl/v1/ast.schema.json)
+- [Getting started](https://github.com/idelium/idelium-cli/blob/main/docs/dsl/v1/GETTING_STARTED.md)
+- [Migration policy](https://github.com/idelium/idelium-cli/blob/main/docs/dsl/v1/MIGRATION.md)
 
 ## Create a test cycle
 
-1. Open **Test Cycles**.
-2. Select **Create Test Cycle**.
-3. Drag the imported test from the available tests column to the selected tests
-   column.
-4. Reorder selected tests with drag and drop when more than one test is selected.
-5. Save the cycle and note the test cycle identifier.
+1. Open **Test Cycles** and select **Create Test Cycle**.
+2. Enter a recognizable name and description.
+3. Drag the imported test from **Available items** to **Selected sequence**.
+4. Reorder selected tests by drag and drop.
+5. Resolve any validation warning, then create the cycle and note its identifier.
+
+![Current test cycle builder](https://raw.githubusercontent.com/idelium/idelium-docker/main/wikiimages/quick-start-test-cycle-builder.jpg)
 
 ## Configure the CLI key
 
-Download the API key from **API Key** in Idelium Web and store it in the
-protected CLI key file:
+Download the project credential from **API Key** and store it in the protected
+CLI key file:
 
 ```bash
 install -m 600 /dev/null ~/.idelium
 ```
 
 Copy the key into `~/.idelium` using a secure editor or secret-management tool.
-Do not print API keys or pass them directly in shell history.
+Do not print credentials or pass them directly in shell history.
 
 ## Run the imported cycle
-
-Use the project and cycle identifiers from your local Idelium instance:
 
 ```bash
 idelium \
@@ -121,8 +144,8 @@ idelium \
   --ideliumwsBaseurl=https://localhost
 ```
 
-For the local demo certificate, either trust the generated certificate in your
-workstation trust store or run the CLI with the explicit development-only flag:
+For the local self-signed demo certificate, either trust the generated
+certificate or add the explicit development-only option:
 
 ```bash
 idelium \
@@ -133,51 +156,53 @@ idelium \
   --insecure
 ```
 
-`--insecure` disables TLS verification and must only be used for local demo
-environments.
+`--insecure` disables TLS verification and must never be used against a shared or
+production environment.
 
 ## Review the results
 
-Open **Test Performed** from Idelium Web.
+Open **Test Performed**, select **Test Results**, choose the performed cycle and
+test, and then open **Show Step Results**. The result view records each reusable
+step separately, including status, duration, diagnostics, screenshots, runtime
+context, and structured Postman request details when present.
 
-Use the execution workspace to inspect:
+## Import contract examples
 
-- the selected test cycle;
-- each performed run;
-- every executed test;
-- step-by-step pass/fail status;
-- execution duration and diagnostic messages;
-- screenshots and structured Postman details when the test contains API steps.
-
-If a step fails, the CLI marks the performed cycle as failed and stores the
-step-level diagnostic so the run does not remain pending.
-
-## Import format summary
-
-The native Idelium JSON format uses this structure:
+A native-action reusable step contains action objects:
 
 ```json
 {
-  "schema": "idelium.test-import.v1",
-  "name": "Idelium demo full component coverage",
-  "description": "Open https://idelium.org/demo/ and exercise the demo page.",
+  "name": "Open Idelium demo page",
+  "failedExit": true,
+  "attachScreenshot": true,
   "steps": [
     {
-      "name": "Open Idelium demo page",
-      "failedExit": true,
-      "attachScreenshot": true,
-      "steps": [
-        {
-          "stepType": "open_browser",
-          "url": "https://idelium.org/demo/",
-          "xpath": "//*",
-          "note": "Open the Idelium demo page"
-        }
-      ]
+      "stepType": "open_browser",
+      "url": "https://idelium.org/demo/",
+      "note": "Open the Idelium demo page"
     }
   ]
 }
 ```
 
-The top-level `steps` array defines reusable Idelium steps. Each reusable step
-contains executable actions in its nested `steps` array.
+A DSL reusable step declares its editor and embeds versioned source:
+
+```json
+{
+  "name": "Open Idelium demo page",
+  "editorType": "dsl",
+  "failedExit": true,
+  "steps": [
+    {
+      "stepType": "dsl",
+      "runtime": "dsl",
+      "schemaVersion": "dsl.source.v1",
+      "languageVersion": "1.0",
+      "source": "idelium 1.0\n\ntest \"Open Idelium demo page\" {\n    open \"https://idelium.org/demo/\"\n}\n"
+    }
+  ]
+}
+```
+
+In both cases the API remains the authoritative validation and tenant-isolation
+boundary when the import is saved.

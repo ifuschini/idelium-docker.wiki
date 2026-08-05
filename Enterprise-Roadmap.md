@@ -30,6 +30,35 @@ artifact, and release-governance gates in this roadmap are complete.
 - The Web UI can guide the user, but the API remains the authoritative security
   and authorization boundary.
 
+## Current authoring baseline
+
+Idelium currently supports three complementary, source-controlled authoring
+contracts:
+
+| Contract | Primary use | Governance boundary |
+| --- | --- | --- |
+| Native Idelium JSON | Wizard-authored Selenium/Appium actions and mixed reusable steps | `idelium.test-import.v1` import schema and API validation |
+| Idelium DSL v1 | Reviewable, deterministic browser flows | Version declaration, normative specification, EBNF grammar, AST schema, linting, and migration policy |
+| Postman Collection | API request suites and Postman scripts | Postman collection schema plus the safe runner or Newman runtime contract |
+
+The DSL is a strategic authoring layer, not an unrestricted scripting escape
+hatch. It exists to keep browser test intent portable and reviewable while
+preserving deterministic execution, bounded control flow, classified
+diagnostics, secret redaction, and backward-compatible language evolution.
+
+The current DSL standards are published in the Idelium CLI repository:
+
+- [DSL v1 specification](https://github.com/idelium/idelium-cli/blob/main/docs/dsl/v1/SPECIFICATION.md)
+- [EBNF grammar](https://github.com/idelium/idelium-cli/blob/main/docs/dsl/v1/grammar.ebnf)
+- [AST contract](https://github.com/idelium/idelium-cli/blob/main/docs/dsl/v1/AST.md)
+  and [AST JSON Schema](https://github.com/idelium/idelium-cli/blob/main/docs/dsl/v1/ast.schema.json)
+- [Migration policy](https://github.com/idelium/idelium-cli/blob/main/docs/dsl/v1/MIGRATION.md)
+
+DSL v1 remains browser-focused. Appium-specific capabilities, arbitrary
+JavaScript, alert handling, iframe switching, Shadow DOM traversal, native
+select mutation, and Postman execution continue to use native Idelium JSON or
+Postman collections until dedicated, versioned DSL commands are standardized.
+
 ## Release sequence
 
 | Release | Theme | Target outcome |
@@ -277,6 +306,35 @@ are policy-driven and audited.
 - Deprecation displays impact before confirmation.
 - API responses are paginated and indexed.
 - Reference dataset tests avoid significant N+1 regressions.
+
+### Epic R1.4 — DSL lifecycle and conformance governance
+
+**Implementation tickets**
+
+- `IDL-DSL-001` — Stabilize the DSL v1 specification, grammar, AST, diagnostics,
+  migration policy, and cross-repository conformance suite.
+- `IDL-DSL-002` — Add governed DSL asset versioning, review, approval, diff, and
+  rollback workflows.
+- `IDL-DSL-003` — Define the compatibility process for new commands and future
+  language versions.
+
+**Acceptance criteria**
+
+- Every saved DSL document declares a supported language version.
+- Web validation and CLI parsing use the same conformance fixtures and diagnostic
+  codes.
+- The API rejects malformed, unsupported, or tenant-inaccessible DSL assets at
+  the authoritative boundary.
+- AST output validates against the published JSON Schema.
+- Secrets are redacted from editor diagnostics, CLI output, reports, and
+  persisted execution results.
+- Unknown syntax fails closed and is never interpreted as a plugin, shell, or
+  arbitrary runtime command.
+- Existing valid v1 source retains its meaning across compatible releases.
+- Breaking changes require a new language version, migration guide, fixtures,
+  and release note.
+- DSL executions preserve source hash, language version, AST version, runtime
+  version, and referenced asset versions for audit and replay.
 
 ## R2 — Execution control plane
 

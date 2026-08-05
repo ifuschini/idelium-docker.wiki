@@ -7,8 +7,8 @@
 
 Welcome to the Idelium Docker wiki. This documentation explains how to run the
 Idelium test automation platform from the Docker stack, how the services fit
-together, and how to execute native Idelium JSON, Selenium, or
-Postman/Newman-based cycles.
+together, and how to execute native Idelium JSON, Idelium DSL, Selenium,
+Appium, or Postman/Newman-based cycles.
 
 ## What Idelium does
 
@@ -25,6 +25,50 @@ The platform is designed to make test automation repeatable across local
 developer machines, CI pipelines, and managed execution hosts while keeping
 configuration, credentials, tenant data, and execution results under a governed
 administration layer.
+
+## Idelium DSL
+
+Idelium also supports a versioned domain-specific language (DSL) for browser
+automation. DSL source expresses test intent with a small, deterministic command
+set such as `open`, `click`, `write`, `wait`, `assert`, bounded `repeat` blocks,
+reusable `step` definitions, and screenshots.
+
+The DSL complements the native Idelium JSON action format:
+
+- it is easier to read and review than deeply nested action payloads;
+- it separates test intent from Selenium/WebDriver implementation details;
+- it can be parsed, linted, validated, and converted to a stable AST before a
+  browser is started;
+- its explicit language version provides a compatibility boundary for future
+  migrations;
+- bounded control flow and the absence of arbitrary runtime commands make test
+  execution more deterministic and safer for CI;
+- declared secrets and runtime parameters can be redacted consistently from
+  diagnostics and reports.
+
+DSL v1 is deliberately browser-focused. Native Idelium JSON remains the right
+format for wizard-authored Selenium and Appium action sequences and for mixed
+runtime tests, while Postman collections remain the authoritative source for
+Postman/Newman execution.
+
+### DSL standards and contracts
+
+The canonical DSL v1 standards are maintained in the Idelium CLI repository:
+
+- [DSL v1 specification](https://github.com/idelium/idelium-cli/blob/main/docs/dsl/v1/SPECIFICATION.md)
+  defines normative syntax and runtime semantics.
+- [EBNF grammar](https://github.com/idelium/idelium-cli/blob/main/docs/dsl/v1/grammar.ebnf)
+  defines the machine-readable grammar.
+- [AST contract](https://github.com/idelium/idelium-cli/blob/main/docs/dsl/v1/AST.md)
+  and [JSON Schema](https://github.com/idelium/idelium-cli/blob/main/docs/dsl/v1/ast.schema.json)
+  define the portable parsed representation.
+- [Getting started](https://github.com/idelium/idelium-cli/blob/main/docs/dsl/v1/GETTING_STARTED.md)
+  documents authoring, linting, and runtime parameters.
+- [Migration policy](https://github.com/idelium/idelium-cli/blob/main/docs/dsl/v1/MIGRATION.md)
+  defines compatibility and upgrade expectations.
+
+See [Quick Start Idelium JSON Import](Quick-Start-Idelium-JSON-Import) for the
+equivalent native-action and DSL import examples.
 
 Idelium is composed of:
 
